@@ -219,9 +219,24 @@
 # MAGIC %md
 # MAGIC ## ハンズオン演習の前提
 # MAGIC
-# MAGIC - `00_環境設定` で **`CATALOG_NAME`** と **`SCHEMA_NAME`** が自分用に設定済みであること。
-# MAGIC - 金レイヤーの **`revenue_by_subcategory`** が存在すること（SDP パイプラインをデプロイ済みで、当該 MV が作成済みであること）。未作成の場合は先にパイプラインを実行してください。
-# MAGIC - 本ノートの演習は **通常のノートブック** として動かします（このファイル自体は SDP パイプライン定義ではありません）。
+# MAGIC 以下の演習は **基本編（00〜03 + パイプライン構築）を完了済み** であることが前提です。
+# MAGIC
+# MAGIC **確認チェックリスト:**
+# MAGIC - [ ] `00_環境設定` でカタログ名・スキーマ名を設定済み
+# MAGIC - [ ] `01_初期データ生成` でサンプルデータを Volume に配置済み
+# MAGIC - [ ] SDP パイプラインをデプロイ・実行し、以下のテーブルが作成済み:
+# MAGIC   - `transactions`（bronze: 販売履歴）
+# MAGIC   - `users`（bronze: 顧客マスター）
+# MAGIC   - `products`（bronze: 商品マスター）
+# MAGIC   - `transactions_enriched`（silver: マスター結合済み販売履歴）
+# MAGIC   - **`revenue_by_subcategory`**（gold: サブカテゴリ別売上 ← 演習2で使用）
+# MAGIC   - `revenue_by_user_segment`（gold: セグメント別売上）
+# MAGIC
+# MAGIC テーブルの存在は以下で確認できます:
+# MAGIC ```sql
+# MAGIC SELECT table_name FROM information_schema.tables
+# MAGIC WHERE table_catalog = '<CATALOG_NAME>' AND table_schema = '<SCHEMA_NAME>'
+# MAGIC ```
 
 # COMMAND ----------
 
