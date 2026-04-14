@@ -336,7 +336,7 @@ display(spark.table(accumulated_table).filter(f"project_name = '{project_name}'"
 # MAGIC
 # MAGIC 実際の SDP コードでは、次のファイルを **読み比べ** してください。
 # MAGIC
-# MAGIC - `transformations/gold/revenue_accumulated_cdc.py` — **Auto Loader（`spark.readStream.format("cloudFiles")`）** をソースにした AUTO CDC の構成例（`updated_at` の `schemaHints` あり）。
+# MAGIC - `explorations/revenue_accumulated_cdc.py` — **Auto Loader（`spark.readStream.format("cloudFiles")`）** をソースにした AUTO CDC の構成例（`updated_at` の `schemaHints` あり）。
 # MAGIC - `transformations/bronze/ingest_users.py` — 既存の **`create_auto_cdc_flow`** と Volume パスのつながり。
 # MAGIC
 # MAGIC 演習3に追加のコードセルはありません。リポジトリ上のパイプライン定義を開き、本ノートの **パターン A** の説明と対応関係を確認してください。

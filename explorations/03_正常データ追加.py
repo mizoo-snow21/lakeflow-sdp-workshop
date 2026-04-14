@@ -13,7 +13,7 @@
 
 # COMMAND ----------
 
-from pyspark.sql.functions import udf, expr, when, col, lit, round, rand, greatest, least, date_format, dayofweek, concat, floor
+from pyspark.sql.functions import udf, expr, when, col, lit, round, rand, greatest, date_format, dayofweek, concat
 from pyspark.sql.types import StringType
 
 import datetime
@@ -36,6 +36,7 @@ def generate_users_insert(num_users=100):
 
     existing_users_sdf = spark.table(f"{CATALOG_NAME}.{SCHEMA_NAME}.users").drop("_rescued_data_users", "__START_AT", "__END_AT")
     max_user_id = existing_users_sdf.agg({"user_id": "max"}).collect()[0][0]
+    max_last_updated = (existing_users_sdf.agg({"last_updated": "max"}).collect()[0][0]).strftime("%Y-%m-%d")
 
     return (
         spark.range(max_user_id + 1, max_user_id + num_users + 1)
@@ -84,14 +85,9 @@ display(users_insert)
 
 # COMMAND ----------
 
-from pyspark.sql.functions import udf, expr, when, col, lit, round, rand, greatest, least, date_format, dayofweek, concat
+from pyspark.sql.functions import udf
 from pyspark.sql.types import StringType, DateType
 import pandas as pd
-import datetime
-import random
-import string
-import glob
-import os
 
 # 作成済みのusersテーブルを読み込み
 existing_users_sdf = spark.table(f"{CATALOG_NAME}.{SCHEMA_NAME}.users").drop("_rescued_data_users", "__START_AT", "__END_AT")
@@ -177,14 +173,8 @@ display(users_update)
 
 # COMMAND ----------
 
-from pyspark.sql.functions import udf, expr, when, col, lit, round, rand, greatest, least, date_format, dayofweek, concat
+from pyspark.sql.functions import udf
 from pyspark.sql.types import StringType, DateType
-import pandas as pd
-import datetime
-import random
-import string
-import glob
-import os
 
 # 作成済みのusersテーブルを読み込み
 existing_users_sdf = spark.table(f"{CATALOG_NAME}.{SCHEMA_NAME}.users").drop("_rescued_data_users", "__START_AT", "__END_AT")
@@ -205,7 +195,7 @@ display(users_delete)
 # COMMAND ----------
 
 from pyspark.sql.window import Window
-from pyspark.sql.functions import col, when, lit, row_number
+from pyspark.sql.functions import row_number
 
 # 3つのDataFrameを連結
 users_all = users_insert.unionByName(users_update).unionByName(users_delete)
@@ -445,8 +435,6 @@ display(transactions_east.limit(5))
 # COMMAND ----------
 
 # DBTITLE 1,追加データの書き込み
-import random
-import string
 
 def generate_unique_code(length=5):
     chars = string.ascii_lowercase + string.digits
@@ -463,3 +451,16 @@ transactions_east.toPandas().to_csv(f'{transactions_east_dir}transactions_east_{
 
 # 商品データの書き出し (CSV)
 products.write.insertInto(products_source_table)
+
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ---
+# MAGIC ## 次のステップ
+# MAGIC
+# MAGIC 基本編はここまでです。SDP の基本（ストリーミング取り込み、Auto CDC、データ品質チェック、増分処理）を体験しました。
+# MAGIC
+# MAGIC 続けて **応用編** に進む場合は、次のノートブックを開いてください:
+# MAGIC
+# MAGIC **[04_SDP移行の課題と解決パターン]($./04_SDP移行の課題と解決パターン)** — 命令型 PySpark を SDP に移行する際の実務課題と解決パターンを学びます。

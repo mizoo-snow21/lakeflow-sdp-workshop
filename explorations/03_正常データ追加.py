@@ -36,6 +36,7 @@ def generate_users_insert(num_users=100):
 
     existing_users_sdf = spark.table(f"{CATALOG_NAME}.{SCHEMA_NAME}.users").drop("_rescued_data_users", "__START_AT", "__END_AT")
     max_user_id = existing_users_sdf.agg({"user_id": "max"}).collect()[0][0]
+    max_last_updated = (existing_users_sdf.agg({"last_updated": "max"}).collect()[0][0]).strftime("%Y-%m-%d")
 
     return (
         spark.range(max_user_id + 1, max_user_id + num_users + 1)
@@ -458,8 +459,8 @@ products.write.insertInto(products_source_table)
 # MAGIC ---
 # MAGIC ## 次のステップ
 # MAGIC
-# MAGIC 基本編はここまでです。SDPの基本（ストリーミング取り込み、Auto CDC、データ品質チェック、増分処理）を体験しました。
+# MAGIC 基本編はここまでです。SDP の基本（ストリーミング取り込み、Auto CDC、データ品質チェック、増分処理）を体験しました。
 # MAGIC
 # MAGIC 続けて **応用編** に進む場合は、次のノートブックを開いてください:
 # MAGIC
-# MAGIC **[04_SDP移行の課題と解決パターン]($./04_SDP移行の課題と解決パターン)** — 命令型PySparkをSDPに移行する際の実務課題と解決パターンを学びます。
+# MAGIC **[04_SDP移行の課題と解決パターン]($./04_SDP移行の課題と解決パターン)** — 命令型 PySpark を SDP に移行する際の実務課題と解決パターンを学びます。
